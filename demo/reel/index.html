@@ -13,7 +13,7 @@
       #grid { position: absolute; inset: 0; opacity: .16; background-image: linear-gradient(#7c5cff33 1px, transparent 1px), linear-gradient(90deg, #7c5cff33 1px, transparent 1px); background-size: 80px 80px; }
       .clip { position: absolute; inset: 0; overflow: hidden; }
       .mono { font-family: "JetBrains Mono", monospace; letter-spacing: .06em; }
-      .eyebrow { font-size: 24px; color: #a99cff; text-transform: uppercase; }
+      .eyebrow { font-size: 28px; color: #a99cff; text-transform: uppercase; }
       .headline { font-size: 82px; font-weight: 900; line-height: 1.08; letter-spacing: -.035em; margin: 0; }
       .sub { font-size: 34px; color: #9da7b3; line-height: 1.4; margin: 18px 0 0; }
       .safe { position: absolute; left: 160px; right: 160px; top: 160px; bottom: 140px; }
@@ -21,6 +21,7 @@
 
       #beat1 .cancel { position: absolute; left: 160px; top: 380px; padding: 34px 62px; border-radius: 16px; border: 2px solid #30363d; background: #161b22; color: #ff7b72; font-size: 44px; font-weight: 700; }
       #beat1 .pause { position: absolute; left: 560px; top: 350px; font-size: 116px; font-weight: 900; color: #3fb950; letter-spacing: -.05em; }
+      #beat1 .app-shot { position: absolute; right: 140px; top: 170px; width: 620px; height: 720px; border-radius: 18px; border: 1px solid #30363d; object-fit: cover; object-position: top center; }
 
       #beat2 .q { position: absolute; left: 160px; top: 330px; width: 1500px; }
       #beat2 .q .line { font-size: 62px; font-weight: 800; line-height: 1.25; margin: 0 0 24px; }
@@ -32,7 +33,7 @@
       #beat3 .seg.pause { width: 33%; background: #238636; }
       #beat3 .seg.down { width: 33%; background: #6e40c9; }
       #beat3 .keys { position: absolute; left: 160px; top: 610px; width: 1600px; display: flex; gap: 8px; }
-      #beat3 .keys span { width: 33.33%; text-align: center; font-size: 24px; color: #9da7b3; }
+      #beat3 .keys span { width: 33.33%; text-align: center; font-size: 36px; color: #c9d1d9; }
       #beat3 .keys span:first-child { width: 34%; }
 
       #beat4 .count { position: absolute; left: 160px; top: 360px; font-size: 190px; font-weight: 900; color: #e6edf3; letter-spacing: -.06em; }
@@ -43,16 +44,19 @@
       #beat5 .metric .name { font-size: 42px; font-weight: 700; }
       #beat5 .metric .tag { float: right; font-size: 24px; color: #9da7b3; }
 
-      #beat6 .shot { position: absolute; left: 120px; top: 150px; width: 1680px; height: 830px; border-radius: 18px; overflow: hidden; border: 1px solid #30363d; }
-      #beat6 img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-      #beat6 .chip { position: absolute; left: 1240px; top: 790px; padding: 18px 28px; border-radius: 12px; background: #0b0f14ee; border: 1px solid #3fb950; font-size: 34px; color: #3fb950; font-weight: 800; }
+      #beat6 .shot { position: absolute; left: 160px; top: 300px; width: 1600px; height: 340px; border-radius: 18px; overflow: hidden; border: 1px solid #30363d; }
+      #beat6 img { width: 100%; height: 100%; object-fit: fill; }
+      #beat6 .chip { position: absolute; left: 160px; top: 670px; padding: 20px 32px; border-radius: 12px; background: #0b0f14ee; border: 1px solid #3fb950; font-size: 42px; color: #3fb950; font-weight: 800; }
 
       #beat7 .big { position: absolute; left: 160px; top: 300px; font-size: 150px; font-weight: 900; color: #ff7b72; letter-spacing: -.05em; }
       #beat7 .strike { position: absolute; left: 170px; top: 540px; font-size: 58px; color: #8b949e; text-decoration: line-through; text-decoration-color: #ff7b72; text-decoration-thickness: 6px; }
-      #beat7 .ship { position: absolute; left: 170px; top: 660px; font-size: 58px; color: #3fb950; font-weight: 800; }
+      #beat7 .ship { position: absolute; left: 170px; top: 660px; font-size: 58px; color: #a99cff; font-weight: 800; }
 
       #beat8 .end { position: absolute; left: 160px; top: 390px; font-size: 72px; font-weight: 800; line-height: 1.35; }
       #beat8 .end span { color: #7c5cff; }
+      #beat8 .repo { position: absolute; left: 160px; top: 700px; font-size: 30px; color: #9da7b3; }
+      #sim-bug { pointer-events: none; }
+      #sim-bug .sim-text { position: absolute; right: 70px; top: 50px; padding: 12px 20px; border-radius: 8px; background: #0b0f14dd; border: 1px solid #f0b429; color: #f0b429; font: 700 24px "JetBrains Mono", monospace; letter-spacing: .04em; }
     </style>
   </head>
   <body>
@@ -65,6 +69,7 @@
           <div class="safe"><div class="eyebrow">The cancel button</div><h1 class="headline">What if it offered<br />a pause instead?</h1></div>
           <div id="c1-cancel" class="cancel">CANCEL SUBSCRIPTION</div>
           <div id="c1-pause" class="pause">PAUSE</div>
+          <img id="c1-app" class="app-shot" src="assets/app-pause.png" alt="Pause offer in the Streakly app" />
         </div>
       </section>
 
@@ -109,7 +114,7 @@
 
       <section id="beat6" class="clip" data-start="37.53" data-duration="11.21" data-track-index="1">
         <div class="stage">
-          <div id="c6-shot" class="shot"><img id="dashboard-img" src="assets/dashboard.png" alt="Flagsmith experiment results" /></div>
+          <div id="c6-shot" class="shot"><img id="dashboard-img" src="assets/dashboard-crop.png" alt="Flagsmith experiment results" /></div>
           <div id="c6-chip" class="chip">+29.4% · &gt;99% WIN</div>
         </div>
       </section>
@@ -127,8 +132,13 @@
       <section id="beat8" class="clip" data-start="62.05" data-duration="3.95" data-track-index="1">
         <div class="stage safe">
           <div id="c8-end" class="end">One flag. <span>One experiment.</span><br />One reversible decision.</div>
+          <div id="c8-repo" class="repo">github.com/SilverClover49/toggle-wars</div>
         </div>
       </section>
+
+      <div id="sim-bug" class="clip" data-start="22.2" data-duration="43.8" data-track-index="2">
+        <div class="sim-text">SIMULATED · 15,000 synthetic identities</div>
+      </div>
 
       <audio id="voice" src="assets/audio/voice.mp3" data-start="0" data-volume="1"></audio>
     </div>
@@ -141,6 +151,7 @@
         .fromTo("#beat1 .headline", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 1.0)
         .to("#c1-cancel", { opacity: 0, duration: 0.2 }, 3.0)
         .fromTo("#c1-pause", { opacity: 0, filter: "blur(14px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, 3.1)
+        .fromTo("#c1-app", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power4.out" }, 3.4)
         .fromTo("#c2-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.0)
         .fromTo("#c2-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 7.4)
         .fromTo("#c2-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 9.6)
@@ -161,7 +172,8 @@
         .fromTo("#c7-support", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 51.2)
         .fromTo("#c7-strike", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 55.0)
         .fromTo("#c7-ship", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 58.0)
-        .fromTo("#c8-end", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 62.3);
+        .fromTo("#c8-end", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 62.3)
+        .fromTo("#c8-repo", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 63.2);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
