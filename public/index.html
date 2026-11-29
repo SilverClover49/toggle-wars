@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streakly — Pause, don't cancel</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+    body { margin: 0; background: #0d1117; color: #e6edf3; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -0.03em; }
+    h2 { font-size: 24px; margin: 0 0 12px; }
+    p { color: #9da7b3; line-height: 1.6; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 24px; margin: 24px 0; }
+    .streak { font-size: 56px; font-weight: 700; color: #f0b429; }
+    button { background: #238636; color: #fff; border: 0; border-radius: 8px; padding: 12px 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #30363d; color: #e6edf3; }
+    button:hover { filter: brightness(1.12); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .badge { display: inline-block; background: #1f6feb33; border: 1px solid #1f6feb; color: #79c0ff; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+    #log { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; color: #8b949e; white-space: pre-wrap; word-break: break-all; }
+    #log .line { padding: 4px 0; border-bottom: 1px solid #21262d; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Streakly</h1>
+    <p>Habit tracking that refuses to let you lose a streak.</p>
+
+    <section class="card">
+      <span class="badge" id="identity">identifying…</span>
+      <div class="streak">42 day streak</div>
+      <p>$9/month · next renewal in 11 days</p>
+      <div class="actions">
+        <button id="cancel">Cancel subscription</button>
+        <button class="secondary" id="support">Contact support</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="offer">
+      <h2 id="offer-title"></h2>
+      <p id="offer-copy"></p>
+      <div class="actions">
+        <button id="accept"></button>
+        <button class="secondary" id="decline">Cancel anyway</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Flagsmith event log</h2>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const identity = params.get('identity') || `visitor-${crypto.randomUUID()}`;
+    const $ = (id) => document.getElementById(id);
+    let variant = null;
+
+    $('identity').textContent = `identity: ${identity}`;
+
+    function log(message) {
+      const line = document.createElement('div');
+      line.className = 'line';
+      line.textContent = message;
+      $('log').prepend(line);
+    }
+
+    const content = {
+      control: {
+        title: 'Are you sure you want to cancel?',
+        copy: 'You will lose your 42 day streak and all history on renewal.',
+        accept: 'Keep subscription'
+      },
+      pause_30d: {
+        title: 'Pause for 30 days instead?',
+        copy: 'Your streak stays frozen. Nothing is deleted. Resume whenever you like.',
+        accept: 'Pause 30 days'
+      },
+      downgrade: {
+        title: 'Switch to Light for $2/month?',
+        copy: 'Keep your full history and streak at a lower price.',
+        accept: 'Switch to Light'
+      }
+    };
+
+    async function track(event, value = 1) {
+      const response = await fetch('/api/event', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ identity, event, value })
+      });
+      const result = await response.json();
+      log(`trackEvent("${event}", ${identity}) -> ${JSON.stringify(result)}`);
+    }
+
+    $('cancel').addEventListener('click', async () => {
+      log(`getExperimentFlag("cancel_flow_save_offer", ${identity})`);
+      const response = await fetch(`/api/variant?identity=${encodeURIComponent(identity)}`);
+      const result = await response.json();
+      variant = result.variant;
+      log(`exposure recorded -> ${variant} (inExperiment: ${result.inExperiment})`);
+
+      const view = content[variant] || content.control;
+      $('offer-title').textContent = view.title;
+      $('offer-copy').textContent = view.copy;
+      $('accept').textContent = view.accept;
+      $('offer').classList.remove('hidden');
+    });
+
+    $('accept').addEventListener('click', () => track('subscription_retained_30d'));
+
+    $('decline').addEventListener('click', () => {
+      $('offer').classList.add('hidden');
+      log(`${variant} declined — no retention event sent`);
+    });
+
+    $('support').addEventListener('click', () => track('support_contact'));
+  </script>
+</body>
+</html>

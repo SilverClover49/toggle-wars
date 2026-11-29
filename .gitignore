@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+flagsmith/
+flagsmith.json
+.hyperframes/
+demo/reel/.thumbnails/
+demo/reel/.waveform-cache/
+demo/reel/.out.hf-transaction-*/

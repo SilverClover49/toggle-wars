@@ -1,0 +1,48 @@
+{
+  "voice": "en-US-AvaMultilingualNeural",
+  "total": 62.502,
+  "lines": [
+    {
+      "id": "line-01",
+      "text": "Every subscription app loses people at the cancel button. What if that button offered a pause instead?",
+      "start": 0.0,
+      "duration": 6.432
+    },
+    {
+      "id": "line-02",
+      "text": "Our hypothesis: a thirty day pause saves more subscriptions than a downgrade, without flooding support.",
+      "start": 6.882,
+      "duration": 6.744
+    },
+    {
+      "id": "line-03",
+      "text": "One Flagsmith multivariate flag. Three keyed variants: control, pause thirty days, and downgrade.",
+      "start": 14.076,
+      "duration": 7.68
+    },
+    {
+      "id": "line-04",
+      "text": "Fifteen thousand simulated members. Flagsmith assigns every identity, and both events use that same identifier.",
+      "start": 22.206,
+      "duration": 8.424
+    },
+    {
+      "id": "line-05",
+      "text": "The primary metric is subscription retained thirty day. The guardrail is support contact.",
+      "start": 31.08,
+      "duration": 6.0
+    },
+    {
+      "id": "line-06",
+      "text": "Pause wins. Thirteen point one percent retained versus ten point one for control. A twenty nine percent lift, over ninety nine percent chance of being best.",
+      "start": 37.53,
+      "duration": 11.208
+    },
+    {
+      "id": "line-07",
+      "text": "But support contacts climbed thirty four percent. So we don't ship globally. We ship pause to the low support segment only. One flag, one experiment, one reversible decision.",
+      "start": 49.188,
+      "duration": 12.864
+    }
+  ]
+}

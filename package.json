@@ -1,0 +1,13 @@
+{
+  "name": "toggle-wars-pause-not-cancel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env server.mjs",
+    "smoke": "node --env-file=.env scripts/smoke.mjs",
+    "simulate": "node --env-file=.env scripts/simulate.mjs"
+  },
+  "dependencies": {
+    "@flagsmith/nodejs": "^9.1.0"
+  }
+}

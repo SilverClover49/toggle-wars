@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Pause, don't cancel — demo film</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #0b0f14; color: #e6edf3; font-family: Inter, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(circle at 75% 20%, #1b1740 0%, #0b0f14 55%); }
+      #grid { position: absolute; inset: 0; opacity: .16; background-image: linear-gradient(#7c5cff33 1px, transparent 1px), linear-gradient(90deg, #7c5cff33 1px, transparent 1px); background-size: 80px 80px; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .mono { font-family: "JetBrains Mono", monospace; letter-spacing: .06em; }
+      .eyebrow { font-size: 24px; color: #a99cff; text-transform: uppercase; }
+      .headline { font-size: 82px; font-weight: 900; line-height: 1.08; letter-spacing: -.035em; margin: 0; }
+      .sub { font-size: 34px; color: #9da7b3; line-height: 1.4; margin: 18px 0 0; }
+      .safe { position: absolute; left: 160px; right: 160px; top: 160px; bottom: 140px; }
+      .stage { position: absolute; inset: 0; }
+
+      #beat1 .cancel { position: absolute; left: 160px; top: 380px; padding: 34px 62px; border-radius: 16px; border: 2px solid #30363d; background: #161b22; color: #ff7b72; font-size: 44px; font-weight: 700; }
+      #beat1 .pause { position: absolute; left: 560px; top: 350px; font-size: 116px; font-weight: 900; color: #3fb950; letter-spacing: -.05em; }
+
+      #beat2 .q { position: absolute; left: 160px; top: 330px; width: 1500px; }
+      #beat2 .q .line { font-size: 62px; font-weight: 800; line-height: 1.25; margin: 0 0 24px; }
+      #beat2 .q .accent { color: #7c5cff; }
+
+      #beat3 .bar { position: absolute; left: 160px; top: 430px; width: 1600px; height: 150px; display: flex; gap: 8px; }
+      #beat3 .seg { height: 100%; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; }
+      #beat3 .seg.control { width: 34%; background: #30363d; }
+      #beat3 .seg.pause { width: 33%; background: #238636; }
+      #beat3 .seg.down { width: 33%; background: #6e40c9; }
+      #beat3 .keys { position: absolute; left: 160px; top: 610px; width: 1600px; display: flex; gap: 8px; }
+      #beat3 .keys span { width: 33.33%; text-align: center; font-size: 24px; color: #9da7b3; }
+      #beat3 .keys span:first-child { width: 34%; }
+
+      #beat4 .count { position: absolute; left: 160px; top: 360px; font-size: 190px; font-weight: 900; color: #e6edf3; letter-spacing: -.06em; }
+      #beat4 .trace { position: absolute; left: 170px; top: 640px; font-size: 28px; color: #79c0ff; line-height: 1.7; }
+
+      #beat5 .metrics { position: absolute; left: 160px; right: 160px; top: 360px; display: flex; flex-direction: column; gap: 40px; }
+      #beat5 .metric { height: 150px; border: 1px solid #30363d; border-radius: 18px; background: #161b22; padding: 34px 44px; }
+      #beat5 .metric .name { font-size: 42px; font-weight: 700; }
+      #beat5 .metric .tag { float: right; font-size: 24px; color: #9da7b3; }
+
+      #beat6 .shot { position: absolute; left: 120px; top: 150px; width: 1680px; height: 830px; border-radius: 18px; overflow: hidden; border: 1px solid #30363d; }
+      #beat6 img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+      #beat6 .chip { position: absolute; left: 1240px; top: 790px; padding: 18px 28px; border-radius: 12px; background: #0b0f14ee; border: 1px solid #3fb950; font-size: 34px; color: #3fb950; font-weight: 800; }
+
+      #beat7 .big { position: absolute; left: 160px; top: 300px; font-size: 150px; font-weight: 900; color: #ff7b72; letter-spacing: -.05em; }
+      #beat7 .strike { position: absolute; left: 170px; top: 540px; font-size: 58px; color: #8b949e; text-decoration: line-through; text-decoration-color: #ff7b72; text-decoration-thickness: 6px; }
+      #beat7 .ship { position: absolute; left: 170px; top: 660px; font-size: 58px; color: #3fb950; font-weight: 800; }
+
+      #beat8 .end { position: absolute; left: 160px; top: 390px; font-size: 72px; font-weight: 800; line-height: 1.35; }
+      #beat8 .end span { color: #7c5cff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="66" data-width="1920" data-height="1080" data-fps="30">
+      <div id="bg"></div>
+      <div id="grid"></div>
+
+      <section id="beat1" class="clip" data-start="0" data-duration="6.43" data-track-index="1">
+        <div class="stage">
+          <div class="safe"><div class="eyebrow">The cancel button</div><h1 class="headline">What if it offered<br />a pause instead?</h1></div>
+          <div id="c1-cancel" class="cancel">CANCEL SUBSCRIPTION</div>
+          <div id="c1-pause" class="pause">PAUSE</div>
+        </div>
+      </section>
+
+      <section id="beat2" class="clip" data-start="6.88" data-duration="6.74" data-track-index="1">
+        <div class="stage safe">
+          <div id="c2-eyebrow" class="eyebrow">Hypothesis, written before the data</div>
+          <div class="q">
+            <div id="c2-l1" class="line">A 30-day pause saves more subscriptions</div>
+            <div id="c2-l2" class="line">than a downgrade, <span class="accent">without flooding support.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beat3" class="clip" data-start="14.08" data-duration="7.68" data-track-index="1">
+        <div class="stage safe">
+          <div id="c3-eyebrow" class="eyebrow">One multivariate flag</div>
+          <h2 id="c3-title" class="headline">cancel_flow_save_offer</h2>
+          <div id="c3-bar" class="bar">
+            <div class="seg control">34%</div><div class="seg pause">33%</div><div class="seg down">33%</div>
+          </div>
+          <div id="c3-keys" class="keys mono"><span>control</span><span>pause_30d</span><span>downgrade</span></div>
+        </div>
+      </section>
+
+      <section id="beat4" class="clip" data-start="22.21" data-duration="8.42" data-track-index="1">
+        <div class="stage safe">
+          <div id="c4-eyebrow" class="eyebrow">Simulated traffic</div>
+          <div id="c4-count" class="count">15,000</div>
+          <div id="c4-trace" class="trace mono">getExperimentFlag → variant → same identity → event</div>
+        </div>
+      </section>
+
+      <section id="beat5" class="clip" data-start="31.08" data-duration="6.00" data-track-index="1">
+        <div class="stage safe">
+          <div id="c5-eyebrow" class="eyebrow">Two metrics, one decision</div>
+          <div id="c5-metrics" class="metrics">
+            <div id="c5-m1" class="metric"><span class="name">subscription_retained_30d</span><span class="tag">PRIMARY · UP</span></div>
+            <div id="c5-m2" class="metric"><span class="name">support_contact</span><span class="tag">GUARDRAIL · DOWN</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beat6" class="clip" data-start="37.53" data-duration="11.21" data-track-index="1">
+        <div class="stage">
+          <div id="c6-shot" class="shot"><img id="dashboard-img" src="assets/dashboard.png" alt="Flagsmith experiment results" /></div>
+          <div id="c6-chip" class="chip">+29.4% · &gt;99% WIN</div>
+        </div>
+      </section>
+
+      <section id="beat7" class="clip" data-start="49.19" data-duration="12.86" data-track-index="1">
+        <div class="stage safe">
+          <div id="c7-eyebrow" class="eyebrow">Guardrail breach</div>
+          <div id="c7-big" class="big">+34.5%</div>
+          <div id="c7-support" class="sub">support contacts on the winning variant</div>
+          <div id="c7-strike" class="strike">Ship pause_30d to everyone</div>
+          <div id="c7-ship" class="ship">Ship to the low-support segment only</div>
+        </div>
+      </section>
+
+      <section id="beat8" class="clip" data-start="62.05" data-duration="3.95" data-track-index="1">
+        <div class="stage safe">
+          <div id="c8-end" class="end">One flag. <span>One experiment.</span><br />One reversible decision.</div>
+        </div>
+      </section>
+
+      <audio id="voice" src="assets/audio/voice.mp3" data-start="0" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#c1-cancel", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 0.3)
+        .fromTo("#beat1 .headline", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 1.0)
+        .to("#c1-cancel", { opacity: 0, duration: 0.2 }, 3.0)
+        .fromTo("#c1-pause", { opacity: 0, filter: "blur(14px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, 3.1)
+        .fromTo("#c2-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 7.0)
+        .fromTo("#c2-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 7.4)
+        .fromTo("#c2-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 9.6)
+        .fromTo("#c3-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.2)
+        .fromTo("#c3-title", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power4.out" }, 14.6)
+        .fromTo("#c3-bar .seg", { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.45, stagger: 0.12, ease: "power3.out" }, 16.0)
+        .fromTo("#c3-keys span", { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.1 }, 17.4)
+        .fromTo("#c4-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.4)
+        .fromTo("#c4-count", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 23.0)
+        .fromTo("#c4-trace", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 26.2)
+        .fromTo("#c5-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 31.2)
+        .fromTo("#c5-m1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 31.6)
+        .fromTo("#c5-m2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 33.6)
+        .fromTo("#c6-shot", { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 37.7)
+        .fromTo("#c6-chip", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 42.4)
+        .fromTo("#c7-eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 49.4)
+        .fromTo("#c7-big", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 49.9)
+        .fromTo("#c7-support", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 51.2)
+        .fromTo("#c7-strike", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 55.0)
+        .fromTo("#c7-ship", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 58.0)
+        .fromTo("#c8-end", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 62.3);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

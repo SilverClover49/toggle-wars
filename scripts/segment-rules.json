@@ -1,0 +1,10 @@
+{
+  "type": "ALL",
+  "conditions": [
+    {
+      "operator": "LESS_THAN",
+      "property": "support_contacts_prior_90d",
+      "value": "2"
+    }
+  ]
+}
